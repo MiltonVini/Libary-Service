@@ -37,6 +37,22 @@ public class Main {
         library.addBook(book14);
         library.addBook(book15);
 
+        library.insertBookInBinaryTree(book1);
+        library.insertBookInBinaryTree(book2);
+        library.insertBookInBinaryTree(book3);
+        library.insertBookInBinaryTree(book4);
+        library.insertBookInBinaryTree(book5);
+        library.insertBookInBinaryTree(book6);
+        library.insertBookInBinaryTree(book7);
+        library.insertBookInBinaryTree(book8);
+        library.insertBookInBinaryTree(book9);
+        library.insertBookInBinaryTree(book10);
+        library.insertBookInBinaryTree(book11);
+        library.insertBookInBinaryTree(book12);
+        library.insertBookInBinaryTree(book13);
+        library.insertBookInBinaryTree(book14);
+        library.insertBookInBinaryTree(book15);
+
         library.addBooksSugestions(book1, book2);
         library.addBooksSugestions(book1, book3);
         library.addBooksSugestions(book2, book3);
@@ -101,6 +117,7 @@ public class Main {
             System.out.println("1 - Cadastrar livro");
             System.out.println("2 - Criar sugestão entre livros");
             System.out.println("3 - Listar livros");
+            System.out.println("4 - Listar árvore binária dos livros");
             System.out.println("0 - Voltar");
             System.out.print("Escolha: ");
             option = scanner.nextInt();
@@ -144,6 +161,8 @@ public class Main {
                 case 3:
                     library.showAllBooks();
                     break;
+                case 4:
+                    library.showBookBinaryTree();
             }
 
         }

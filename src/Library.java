@@ -6,6 +6,7 @@ import java.util.Set;
 public class Library {
     private List<Book> books = new LinkedList<>();
     private BookGraph bookGraph = new BookGraph();
+    private BookBinaryTree bookBinaryTree = new BookBinaryTree();
     private List<User> users = new ArrayList<>();
 
 
@@ -90,5 +91,13 @@ public class Library {
             }
         }
         return null;
+    }
+
+    public void insertBookInBinaryTree(Book book) {
+        bookBinaryTree.insert(book);
+    }
+
+    public void showBookBinaryTree() {
+        bookBinaryTree.showBookBinaryTree();
     }
 }
