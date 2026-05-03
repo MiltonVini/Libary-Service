@@ -1,4 +1,4 @@
-import java.util.Scanner;
+import java.util.*;
 
 public class Main {
     public static void main(String[] args) {
@@ -53,32 +53,107 @@ public class Main {
         library.insertBookInBinaryTree(book14);
         library.insertBookInBinaryTree(book15);
 
+// ==========================
+// 📚 LIVROS TÉCNICOS (clique)
+// ==========================
         library.addBooksSugestions(book1, book2);
+        library.addBooksSugestions(book2, book1);
+
         library.addBooksSugestions(book1, book3);
+        library.addBooksSugestions(book3, book1);
+
         library.addBooksSugestions(book2, book3);
-        library.addBooksSugestions(book4, book5);
+        library.addBooksSugestions(book3, book2);
+
+// ==========================
+// 🧙‍♂️ FANTASIA (GRRM)
+// ==========================
         library.addBooksSugestions(book6, book7);
+        library.addBooksSugestions(book7, book6);
+
         library.addBooksSugestions(book6, book8);
+        library.addBooksSugestions(book8, book6);
+
         library.addBooksSugestions(book6, book9);
+        library.addBooksSugestions(book9, book6);
+
         library.addBooksSugestions(book7, book8);
+        library.addBooksSugestions(book8, book7);
+
         library.addBooksSugestions(book7, book9);
+        library.addBooksSugestions(book9, book7);
+
         library.addBooksSugestions(book8, book9);
+        library.addBooksSugestions(book9, book8);
+
+// ==========================
+// 🧙‍♂️ TOLKIEN
+// ==========================
+        library.addBooksSugestions(book4, book5);
+        library.addBooksSugestions(book5, book4);
+
+// ==========================
+// 🧙‍♂️ GRRM ↔ TOLKIEN (mesmo gênero)
+// ==========================
         library.addBooksSugestions(book6, book4);
-        library.addBooksSugestions(book6, book5);
-        library.addBooksSugestions(book7, book4);
-        library.addBooksSugestions(book7, book5);
-        library.addBooksSugestions(book8, book4);
-        library.addBooksSugestions(book8, book5);
-        library.addBooksSugestions(book9, book4);
-        library.addBooksSugestions(book9, book5);
         library.addBooksSugestions(book4, book6);
-        library.addBooksSugestions(book4, book7);
-        library.addBooksSugestions(book4, book8);
-        library.addBooksSugestions(book4, book9);
+
+        library.addBooksSugestions(book6, book5);
         library.addBooksSugestions(book5, book6);
+
+        library.addBooksSugestions(book7, book4);
+        library.addBooksSugestions(book4, book7);
+
+        library.addBooksSugestions(book7, book5);
         library.addBooksSugestions(book5, book7);
+
+        library.addBooksSugestions(book8, book4);
+        library.addBooksSugestions(book4, book8);
+
+        library.addBooksSugestions(book8, book5);
         library.addBooksSugestions(book5, book8);
+
+        library.addBooksSugestions(book9, book4);
+        library.addBooksSugestions(book4, book9);
+
+        library.addBooksSugestions(book9, book5);
         library.addBooksSugestions(book5, book9);
+
+// ==========================
+// 🔥 JOGOS VORAZES (clique)
+// ==========================
+        library.addBooksSugestions(book10, book11);
+        library.addBooksSugestions(book11, book10);
+
+        library.addBooksSugestions(book10, book12);
+        library.addBooksSugestions(book12, book10);
+
+        library.addBooksSugestions(book11, book12);
+        library.addBooksSugestions(book12, book11);
+
+// ==========================
+// 🏃 MAZE RUNNER (clique)
+// ==========================
+        library.addBooksSugestions(book13, book14);
+        library.addBooksSugestions(book14, book13);
+
+        library.addBooksSugestions(book13, book15);
+        library.addBooksSugestions(book15, book13);
+
+        library.addBooksSugestions(book14, book15);
+        library.addBooksSugestions(book15, book14);
+
+// ==========================
+// 🔗 DISTOPIA ↔ DISTOPIA
+// ==========================
+        library.addBooksSugestions(book10, book13);
+        library.addBooksSugestions(book13, book10);
+
+        library.addBooksSugestions(book11, book14);
+        library.addBooksSugestions(book14, book11);
+
+        library.addBooksSugestions(book12, book15);
+        library.addBooksSugestions(book15, book12);
 
         int option = -1;
 
@@ -187,6 +262,7 @@ public class Main {
             System.out.println("6 - Ver sua última ação");
             System.out.println("7 - Buscar livro por título (DFS)");
             System.out.println("8 - Buscar livro por título (BFS)");
+            System.out.println("9 - Buscar recomendações com Dijkstra");
             System.out.println("0 - Voltar");
             System.out.print("Escolha: ");
             option = scanner.nextInt();
@@ -347,6 +423,38 @@ public class Main {
                         actualReader.addStackTrace("[BFS] Leitor buscou um livro e não encontrou: " + searchTitleBFS);
                     }
                     break;
+                case 9:
+                    System.out.print("Digite o ID do livro para ver suas melhores recomendações: ");
+                    int baseId = scanner.nextInt();
+                    scanner.nextLine();
+
+                    Book bookOrigin = library.findBookById(baseId);
+
+                    if (bookOrigin == null) {
+                        System.out.println("Livro não encontrado.");
+                        break;
+                    }
+
+                    System.out.println("\nMostrando recomendações a partir de: " + bookOrigin.getTitle());
+
+                    Map<Book, Integer> distances = library.searchBookGraphWithdjikstra(bookOrigin);
+
+                    List<Book> filteredBooks = new ArrayList<>();
+
+                    for (Book book : distances.keySet()) {
+                        int distancia = distances.get(book);
+
+                        if (distancia > 0 && distancia <= 2) {
+                            filteredBooks.add(book);
+                        }
+                    }
+
+                    filteredBooks.sort(Comparator.comparingInt(distances::get));
+
+                    for (Book book : filteredBooks) {
+                        System.out.println(book.getTitle() + " -> semelhança: " + distances.get(book));
+                    }
+
             }
         }
     }

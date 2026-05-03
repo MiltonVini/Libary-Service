@@ -92,8 +92,6 @@ public class BookBinaryTree {
             return new Node(book);
         }
 
-        System.out.println(book);
-
         int compare = book.getTitle().compareToIgnoreCase(actualNode.book.getTitle());
 
         // Caso o título seja igual, utiliza o ‘id’ do livro como desempate

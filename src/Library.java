@@ -1,7 +1,4 @@
-import java.util.ArrayList;
-import java.util.LinkedList;
-import java.util.List;
-import java.util.Set;
+import java.util.*;
 
 public class Library {
     private List<Book> books = new LinkedList<>();
@@ -107,5 +104,9 @@ public class Library {
 
     public Book searchBookInBinaryTreeWithBFS(String title) {
         return  bookBinaryTree.searchUsingBFS(title);
+    }
+
+    public Map<Book, Integer> searchBookGraphWithdjikstra(Book origin) {
+        return bookGraph.djikstraSearch(bookGraph.getGraph(), origin);
     }
 }
