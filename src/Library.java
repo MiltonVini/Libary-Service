@@ -100,4 +100,12 @@ public class Library {
     public void showBookBinaryTree() {
         bookBinaryTree.showBookBinaryTree();
     }
+
+    public Book searchBookInBinaryTreeWithDFS(String title) {
+        return bookBinaryTree.searchUsingDFS(title);
+    }
+
+    public Book searchBookInBinaryTreeWithBFS(String title) {
+        return  bookBinaryTree.searchUsingBFS(title);
+    }
 }

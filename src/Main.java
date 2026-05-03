@@ -185,6 +185,8 @@ public class Main {
             System.out.println("4 - Devolver um livro");
             System.out.println("5 - Ver fila de um livro");
             System.out.println("6 - Ver sua última ação");
+            System.out.println("7 - Buscar livro por título (DFS)");
+            System.out.println("8 - Buscar livro por título (BFS)");
             System.out.println("0 - Voltar");
             System.out.print("Escolha: ");
             option = scanner.nextInt();
@@ -315,6 +317,36 @@ public class Main {
                     break;
                 case 6:
                     actualReader.getUserLastAction();
+                case 7:
+                    System.out.print("Digite o título do livro: ");
+                    String searchTitle = scanner.nextLine();
+
+                    Book foundBook = library.searchBookInBinaryTreeWithDFS(searchTitle);
+
+                    if (foundBook != null) {
+                        System.out.println("\nLivro encontrado:");
+                        System.out.println(foundBook.getDeatails());
+                        actualReader.addStackTrace("[DFS] Leitor buscou e encontrou o livro: " + foundBook.getTitle());
+                    } else {
+                        System.out.println("\nLivro não encontrado.");
+                        actualReader.addStackTrace("[DFS] Leitor buscou um livro e não encontrou: " + searchTitle);
+                    }
+                    break;
+                case 8:
+                    System.out.print("Digite o título do livro: ");
+                    String searchTitleBFS = scanner.nextLine();
+
+                    Book foundBookBFS = library.searchBookInBinaryTreeWithBFS(searchTitleBFS);
+
+                    if (foundBookBFS != null) {
+                        System.out.println("\nLivro encontrado:");
+                        System.out.println(foundBookBFS.getDeatails());
+                        actualReader.addStackTrace("[BFS] Leitor buscou e encontrou o livro: " + foundBookBFS.getTitle());
+                    } else {
+                        System.out.println("\nLivro não encontrado.");
+                        actualReader.addStackTrace("[BFS] Leitor buscou um livro e não encontrou: " + searchTitleBFS);
+                    }
+                    break;
             }
         }
     }
